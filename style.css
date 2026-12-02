@@ -191,15 +191,43 @@ h3{font-size:1.08rem;font-weight:700}
 }
 .instr-galva{display:flex;gap:14px;align-items:center;margin-bottom:14px}
 .inicials{
-  position:relative;width:54px;height:54px;border-radius:50%;flex:none;overflow:hidden;
-  background:var(--tumss);color:#fff;display:grid;place-items:center;font-weight:800;
+  position:relative;width:72px;height:72px;border-radius:50%;flex:none;overflow:hidden;
+  background:var(--tumss);color:#fff;display:grid;place-items:center;font:inherit;font-weight:800;
+  border:0;padding:0;box-shadow:0 0 0 3px var(--balts),0 0 0 5px var(--robeza);
+  transition:box-shadow .2s,transform .2s;
 }
-.inicials img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* aplī rāda tikai seju no pilnās bildes; --x/--y katram instruktoram norādīti HTML */
+.inicials img{position:absolute;left:var(--x,-39%);top:var(--y,-40%);width:179%;max-width:none;height:auto}
+.inicials:has(img){cursor:zoom-in}
+.inicials img{pointer-events:none}
+.inicials:has(img):hover{box-shadow:0 0 0 3px var(--balts),0 0 0 5px var(--sarkans);transform:scale(1.04)}
+
+/* Instruktora foto logs */
+.portrets{
+  position:fixed;inset:0;z-index:120;background:rgba(15,15,17,.82);backdrop-filter:blur(4px);
+  display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));
+  animation:paradas .25s ease;cursor:zoom-out;
+}
+.portrets[hidden]{display:none}
+.pr-kaste{
+  position:relative;margin:0;background:var(--balts);border-radius:var(--r);overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);cursor:default;max-width:min(460px,100%);
+}
+.pr-kaste img{display:block;width:100%;max-height:calc(100vh - 140px);object-fit:cover}
+.pr-kaste figcaption{padding:14px 18px;border-top:4px solid var(--sarkans)}
+.pr-kaste figcaption b{display:block;font-size:1.1rem}
+.pr-kaste figcaption span{color:var(--pelekais);font-size:.9rem}
+.pr-aizv{
+  position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.92);color:var(--teksts);font-size:1.5rem;line-height:1;
+  box-shadow:0 4px 14px rgba(0,0,0,.2);transition:background .2s,color .2s;
+}
+.pr-aizv:hover{background:var(--sarkans);color:#fff}
 .instr h3{font-size:1.05rem}
 .instr .staz{color:var(--pelekais);font-size:.86rem}
 .kat-zimes{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
 .kz{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:6px;background:var(--tumss);color:#fff}
-.instr details{border-top:1px solid var(--robeza);padding-top:10px;margin-bottom:16px}
+.instr details{border-top:1px solid var(--robeza);padding-top:10px;margin-top:auto}
 .instr summary{cursor:pointer;color:#44464b;font-size:.9rem;font-weight:600;list-style:none;display:flex;justify-content:space-between}
 .instr summary::-webkit-details-marker{display:none}
 .instr summary::after{content:"+";font-weight:800;color:var(--sarkans);transition:transform .25s}

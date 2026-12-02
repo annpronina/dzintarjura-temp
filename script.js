@@ -253,4 +253,46 @@ if (vs) {
   radit(0);
 }
 
-document.getElementById('gads').textContent = new Date().getFullYear();
+// ===== Instruktora foto palielinājums =====
+// Strādā arī tad, ja index.html nav <div id="portrets"> — skripts to izveido pats
+(function () {
+  let pr = document.getElementById('portrets');
+  if (!pr) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="portrets" id="portrets" role="dialog" aria-modal="true" aria-labelledby="pr-vards" hidden>
+        <figure class="pr-kaste">
+          <img id="pr-img" alt="">
+          <figcaption><b id="pr-vards"></b><span id="pr-staz"></span></figcaption>
+          <button class="pr-aizv" type="button" aria-label="Aizvērt">&times;</button>
+        </figure>
+      </div>`);
+    pr = document.getElementById('portrets');
+  }
+  const prImg = pr.querySelector('#pr-img');
+  let pedejais = null;
+  const aizvert = () => { pr.hidden = true; document.body.style.overflow = ''; pedejais?.focus(); };
+
+  // klikšķis uz jebkura instruktora apļa (arī ja tas ir <div>, nevis <button>)
+  document.addEventListener('click', e => {
+    const aplis = e.target.closest('.instr .inicials');
+    if (!aplis) return;
+    const img = aplis.querySelector('img');
+    const src = aplis.dataset.liela || img?.getAttribute('src');
+    if (!src || !img) return;                       // foto nav ielādējies
+    const kartite = aplis.closest('.instr');
+    pedejais = aplis;
+    prImg.src = src;
+    prImg.alt = kartite.querySelector('h3')?.textContent || '';
+    pr.querySelector('#pr-vards').textContent = kartite.querySelector('h3')?.textContent || '';
+    pr.querySelector('#pr-staz').textContent = kartite.querySelector('.staz')?.textContent || '';
+    pr.hidden = false; document.body.style.overflow = 'hidden';
+    pr.querySelector('.pr-aizv').focus();
+  });
+  pr.querySelector('.pr-aizv').addEventListener('click', aizvert);
+  pr.addEventListener('click', e => { if (e.target === pr) aizvert(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pr.hidden) aizvert(); });
+})();
+
+// Gads kājenē (ja tāds elements ir)
+const gads = document.getElementById('gads');
+if (gads) gads.textContent = new Date().getFullYear();
